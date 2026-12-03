@@ -21,6 +21,6 @@ public class TicketController {
     @GetMapping("/api/tickets/by-category")
     public List<TicketCategoryCount> byCategory(@RequestParam(required = false) String from,
                                                 @RequestParam(required = false) String to) {
-        return repository.ticketsByCategory(DateRange.resolve(from, to, clock));
+        return repository.ticketsByCategory(RequestValidator.validate(from, to, null, clock).range());
     }
 }
