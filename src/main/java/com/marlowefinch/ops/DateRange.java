@@ -6,9 +6,8 @@ import java.time.LocalDate;
 /**
  * A closed date range for the query endpoints.
  *
- * Both bounds default to "the last 30 days ending today". There is deliberately no
- * validation here: a malformed date throws from {@link LocalDate#parse} and surfaces as
- * a 500, and {@code from} after {@code to} simply matches nothing. See TODO-232.
+ * Both bounds default to "the last 30 days ending today". This class does not validate;
+ * callers go through {@link RequestValidator#validate}, which checks the input first (TODO-232).
  */
 public record DateRange(LocalDate from, LocalDate to) {
 

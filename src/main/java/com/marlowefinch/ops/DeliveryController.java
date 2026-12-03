@@ -23,13 +23,14 @@ public class DeliveryController {
     @GetMapping("/api/deliveries/on-time")
     public List<CarrierOnTime> onTime(@RequestParam(required = false) String from,
                                       @RequestParam(required = false) String to) {
-        return repository.onTimeByCarrier(DateRange.resolve(from, to, clock));
+        return repository.onTimeByCarrier(RequestValidator.validate(from, to, null, clock).range());
     }
 
     @GetMapping("/api/deliveries/late")
     public List<LateDelivery> late(@RequestParam(required = false) String from,
                                    @RequestParam(required = false) String to,
-                                   @RequestParam(required = false, defaultValue = "" + DEFAULT_LIMIT) int limit) {
-        return repository.lateDeliveries(DateRange.resolve(from, to, clock), limit);
+                                   @RequestParam(required = false) String limit) {
+        RequestValidator.Params params = RequestValidator.validate(from, to, limit, clock);
+        return repository.lateDeliveries(params.range(), params.limit());
     }
 }
